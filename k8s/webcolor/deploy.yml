@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
       - name: webcolor
-        image: and3rs0n/web-green:latest
+        image: and3rs0n/web-blue:latest
         ports:
         - containerPort: 3000
 ---
