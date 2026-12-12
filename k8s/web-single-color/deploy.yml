@@ -1,1 +1,64 @@
-
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webcolors
+  labels:
+    app: webcolors
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webcolors
+  template:
+    metadata:
+      labels:
+        app: webcolors
+    spec:
+      containers:
+        - name: webcolors
+          image: and3rs0n/webcolors:1.0.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: APP_NAME
+              value: "WebColors"
+            - name: APP_VERSION
+              value: "1.0.0"
+            - name: APP_COLOR
+              value: "green"
+            - name: PORT
+              value: "3000"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: webcolors
+  labels:
+    app: webcolors
+spec:
+  type: LoadBalancer
+  selector:
+    app: webcolors
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
