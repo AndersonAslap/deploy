@@ -1,0 +1,6 @@
+apiVersion: v2
+name: web-single-color
+description: Várias instâncias do webcolors, cada uma com sua cor e versão
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

@@ -1,0 +1,47 @@
+{{- range .Values.apps }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .name }}
+  labels:
+    app: {{ .name }}
+spec:
+  replicas: {{ .replicas | default $.Values.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .name }}
+    spec:
+      containers:
+        - name: {{ .name }}
+          image: "{{ $.Values.image.repository }}:{{ (.image).tag | default $.Values.image.tag }}"
+          ports:
+            - containerPort: {{ $.Values.containerPort }}
+          env:
+            - name: APP_NAME
+              value: {{ .appName | default .name | quote }}
+            - name: APP_VERSION
+              value: {{ .version | quote }}
+            - name: APP_COLOR
+              value: {{ .color | quote }}
+            - name: PORT
+              value: {{ $.Values.containerPort | quote }}
+          resources:
+            {{- toYaml $.Values.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ $.Values.containerPort }}
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ $.Values.containerPort }}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+{{- end }}
