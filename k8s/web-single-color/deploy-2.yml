@@ -23,9 +23,9 @@ spec:
             - name: APP_NAME
               value: "app - 2"
             - name: APP_VERSION
-              value: "1.0.2"
+              value: "2.0.0"
             - name: APP_COLOR
-              value: "green"
+              value: "#B572B5"
             - name: PORT
               value: "3000"
           resources:
