@@ -1,47 +1,47 @@
-{{- range .Values.apps }}
+{{- range $app := (include "webcolors.apps" . | fromYaml).apps }}
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .name }}
+  name: {{ $app.name }}
   labels:
-    app: {{ .name }}
+    app: {{ $app.name }}
 spec:
-  replicas: {{ .replicas | default $.Values.replicas }}
+  replicas: {{ $app.replicas }}
   selector:
     matchLabels:
-      app: {{ .name }}
+      app: {{ $app.name }}
   template:
     metadata:
       labels:
-        app: {{ .name }}
+        app: {{ $app.name }}
     spec:
       containers:
-        - name: {{ .name }}
-          image: "{{ $.Values.image.repository }}:{{ (.image).tag | default $.Values.image.tag }}"
+        - name: {{ $app.name }}
+          image: "{{ $app.image.repository }}:{{ $app.image.tag }}"
           ports:
-            - containerPort: {{ $.Values.containerPort }}
+            - containerPort: {{ $app.containerPort }}
           env:
             - name: APP_NAME
-              value: {{ .appName | default .name | quote }}
+              value: {{ $app.appName | default $app.name | quote }}
             - name: APP_VERSION
-              value: {{ .version | quote }}
+              value: {{ $app.version | quote }}
             - name: APP_COLOR
-              value: {{ .color | quote }}
+              value: {{ $app.color | quote }}
             - name: PORT
-              value: {{ $.Values.containerPort | quote }}
+              value: {{ $app.containerPort | quote }}
           resources:
-            {{- toYaml $.Values.resources | nindent 12 }}
+            {{- toYaml $app.resources | nindent 12 }}
           readinessProbe:
             httpGet:
               path: /health
-              port: {{ $.Values.containerPort }}
+              port: {{ $app.containerPort }}
             initialDelaySeconds: 3
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health
-              port: {{ $.Values.containerPort }}
+              port: {{ $app.containerPort }}
             initialDelaySeconds: 10
             periodSeconds: 20
 {{- end }}

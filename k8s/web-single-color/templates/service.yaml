@@ -1,17 +1,17 @@
-{{- range .Values.apps }}
+{{- range $app := (include "webcolors.apps" . | fromYaml).apps }}
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ .name }}-svc
+  name: {{ $app.name }}-svc
   labels:
-    app: {{ .name }}
+    app: {{ $app.name }}
 spec:
-  type: {{ $.Values.service.type }}
+  type: {{ $app.service.type }}
   selector:
-    app: {{ .name }}
+    app: {{ $app.name }}
   ports:
     - name: http
-      port: {{ $.Values.service.port }}
-      targetPort: {{ $.Values.containerPort }}
+      port: {{ $app.service.port }}
+      targetPort: {{ $app.containerPort }}
 {{- end }}

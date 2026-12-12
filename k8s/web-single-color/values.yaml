@@ -1,10 +1,19 @@
-# Configuração comum a todas as instâncias
-image:
-  repository: and3rs0n/webcolors
-  tag: "1.0.0"
+# Valores padrão, comuns a todas as versões.
+# Cada arquivo em versions/*.yaml vira uma aplicação (Deployment + Service)
+# e sobrescreve estes valores. Basta criar um novo arquivo para uma nova versão.
+
+# Cada arquivo em versions/ precisa ter pelo menos "name".
+name: ""
+appName: ""            # nome exibido na página; vazio = usa "name"
+version: "1.0.0"
+color: "green"
 
 replicas: 1
 containerPort: 3000
+
+image:
+  repository: and3rs0n/webcolors
+  tag: "1.0.0"
 
 service:
   type: LoadBalancer
@@ -17,21 +26,3 @@ resources:
   limits:
     cpu: 200m
     memory: 128Mi
-
-# Uma entrada por aplicação. Para criar uma nova, basta adicionar um item.
-# Campos opcionais por app: replicas, image.tag
-apps:
-  - name: webcolors
-    appName: "WebColors"
-    version: "1.0.0"
-    color: "green"
-
-  - name: webcolors-2
-    appName: "app - 2"
-    version: "2.0.0"
-    color: "#B572B5"
-
-  - name: webcolors-3
-    appName: "app - 3"
-    version: "3.0.0"
-    color: "#F54927"
